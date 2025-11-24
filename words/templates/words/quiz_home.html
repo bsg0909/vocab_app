@@ -1,0 +1,10 @@
+{% extends "words/base.html" %}
+{% block content %}
+<h1>단어 퀴즈</h1>
+<p>영어 단어를 보고 한국어 뜻을 맞춰보세요. 맞추면 암기 여부가 ‘예’, 틀리면 ‘아니오’로 표시됩니다.</p>
+<form action="{% url 'words:quiz_question' %}" method="get">
+  <label><input type="radio" name="direction" value="en2ko" checked> 영어 → 한국어</label>
+  <label><input type="radio" name="direction" value="ko2en"> 한국어 → 영어</label>
+  <button type="submit">시작하기</button>
+</form>
+{% endblock %}

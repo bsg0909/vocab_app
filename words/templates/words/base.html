@@ -1,0 +1,19 @@
+<!-- templates/words/base.html -->
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>영단어 학습</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://cdn.simplecss.org/simple.min.css">
+</head>
+<body>
+  <nav>
+    <a href="{% url 'words:home' %}">단어 리스트</a> |
+    <a href="{% url 'words:quiz_home' %}">단어 퀴즈</a> |
+    <a href="{% url 'words:sentence_quiz_home' %}">문장 퀴즈</a>
+  </nav>
+  <hr>
+  {% block content %}{% endblock %}
+</body>
+</html>

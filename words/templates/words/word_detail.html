@@ -1,0 +1,50 @@
+<!-- templates/words/word_detail.html -->
+{% extends "words/base.html" %}
+{% block content %}
+<a href="{% url 'words:list' %}" style="display:inline-block; margin-bottom:1em;">&larr; 목록으로</a>
+<h1>{{ word.english }}</h1>
+<ul>
+  <li><strong>품사:</strong>
+    {% for pos in word.part_of_speech.all %}
+      {{ pos.label }}{% if not forloop.last %}, {% endif %}
+    {% empty %}-{% endfor %}
+  </li>
+  <li><strong>한국어 뜻:</strong> {{ word.korean }}</li>
+  <li><strong>설명:</strong> {{ word.description|linebreaks }}</li>
+  <li><strong>암기 여부:</strong> 
+    {% if word.memorized is None %}미정
+    {% elif word.memorized %}암기함
+    {% else %}암기하지 않음
+    {% endif %}
+  </li>
+</ul>
+
+<h3>유의어</h3>
+<ul>
+  {% for s in word.synonyms.all %}
+    <li><a href="{{ s.get_absolute_url }}">{{ s.english }}</a></li>
+  {% empty %}<li>없음</li>{% endfor %}
+</ul>
+
+
+<h3>파생어</h3>
+<ul>
+  {% for d in word.derivatives.all %}
+    <li><a href="{{ d.get_absolute_url }}">{{ d.english }}</a></li>
+  {% empty %}<li>없음</li>{% endfor %}
+</ul>
+
+<h3>합성어</h3>
+<ul>
+  {% for c in word.compounds.all %}
+    <li><a href="{{ c.get_absolute_url }}">{{ c.english }}</a></li>
+  {% empty %}<li>없음</li>{% endfor %}
+</ul>
+
+<h3>어원</h3>
+<ul>
+  {% for e in word.etymologies.all %}
+    <li><a href="{{ e.get_absolute_url }}">{{ e.english }}</a></li>
+  {% empty %}<li>없음</li>{% endfor %}
+</ul>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "words/base.html" %}
+{% block content %}
+<h1>문장 퀴즈 추가</h1>
+
+<form method="post">
+  {% csrf_token %}
+
+  <div>
+    <label for="pre_text">앞 문장:</label><br>
+    <textarea id="pre_text" name="pre_text" rows="2" cols="60"></textarea>
+  </div>
+
+  <div>
+    <label for="answer_text">정답(텍스트 입력):</label><br>
+    <input type="text" id="answer_text" name="answer_text" placeholder="정답을 입력하세요" size="60">
+  </div>
+
+  <div>
+    <label>보기 텍스트:</label><br>
+    <input type="text" name="options" placeholder="보기 1"><br>
+    <input type="text" name="options" placeholder="보기 2"><br>
+    <input type="text" name="options" placeholder="보기 3"><br>
+    <input type="text" name="options" placeholder="보기 4"><br>
+  </div>
+
+  <div>
+    <label for="post_text">뒷 문장:</label><br>
+    <textarea id="post_text" name="post_text" rows="2" cols="60"></textarea>
+  </div>
+
+  <button type="submit">저장</button>
+</form>
+{% endblock %}

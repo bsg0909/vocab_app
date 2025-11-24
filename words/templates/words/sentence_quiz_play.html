@@ -1,0 +1,21 @@
+{% extends "words/base.html" %}
+{% block content %}
+<h1>문장 퀴즈</h1>
+
+<form method="post">
+  {% csrf_token %}
+
+  <p><strong>문제:</strong> {{ quiz.pre_text }} ____ {{ quiz.post_text }}</p>
+
+  <div>
+    {% for opt in quiz.options %}
+      <label>
+        <input type="radio" name="choice" value="{{ forloop.counter0 }}">
+        {{ opt }}
+      </label><br>
+    {% endfor %}
+  </div>
+
+  <button type="submit">제출</button>
+</form>
+{% endblock %}

@@ -1,0 +1,57 @@
+{% extends "words/base.html" %}
+{% block content %}
+<h1>문장 퀴즈 수정</h1>
+
+<form method="post" id="quiz-form">
+  {% csrf_token %}
+
+  <div>
+    <label for="pre_text">앞 문장:</label><br>
+    <textarea id="pre_text" name="pre_text" rows="2" cols="60">{{ quiz.pre_text }}</textarea>
+  </div>
+
+  <div>
+    <label for="answer">정답:</label><br>
+    <input type="text" id="answer" name="answer" value="{{ quiz.answer }}">
+  </div>
+
+  <div>
+    <label>보기 텍스트:</label><br>
+    <div id="options-container">
+      {% for opt in quiz.options %}
+        <div class="option-item">
+          <input type="text" name="options" value="{{ opt }}">
+          <button type="button" class="remove-option">삭제</button>
+        </div>
+      {% endfor %}
+    </div>
+    <button type="button" id="add-option">+ 보기 추가</button>
+  </div>
+
+  <div>
+    <label for="post_text">뒷 문장:</label><br>
+    <textarea id="post_text" name="post_text" rows="2" cols="60">{{ quiz.post_text }}</textarea>
+  </div>
+
+  <button type="submit">저장</button>
+</form>
+
+<script>
+document.getElementById("add-option").addEventListener("click", function() {
+  const container = document.getElementById("options-container");
+  const div = document.createElement("div");
+  div.className = "option-item";
+  div.innerHTML = `
+    <input type="text" name="options" placeholder="새 보기">
+    <button type="button" class="remove-option">삭제</button>
+  `;
+  container.appendChild(div);
+});
+
+document.getElementById("options-container").addEventListener("click", function(e) {
+  if (e.target.classList.contains("remove-option")) {
+    e.target.parentElement.remove();
+  }
+});
+</script>
+{% endblock %}

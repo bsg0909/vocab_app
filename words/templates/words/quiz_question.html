@@ -1,0 +1,30 @@
+<!-- templates/words/quiz_question.html -->
+{% extends "words/base.html" %}
+{% block content %}
+<h2>문제</h2>
+{% if direction == "ko2en" %}
+  {% if synonyms and synonyms.count %}
+    <div style="margin-bottom:0.5em; color:#888; font-size:0.95em;">
+      <strong>유의어:</strong>
+      {% for s in synonyms %}{{ s.english }}{% if not forloop.last %}, {% endif %}{% endfor %}
+    </div>
+  {% endif %}
+  <p><strong>한국어:</strong> {{ korean }}</p>
+{% else %}
+  <p><strong>영어:</strong> {{ english }}</p>
+{% endif %}
+<form action="{% url 'words:quiz_answer' %}" method="post">
+  {% csrf_token %}
+  <ol>
+    {% for opt in options %}
+      <li>
+        <label>
+          <input type="radio" name="choice" value="{{ forloop.counter0 }}" required>
+          {{ opt }}
+        </label>
+      </li>
+    {% endfor %}
+  </ol>
+  <button type="submit">답 제출</button>
+</form>
+{% endblock %}

@@ -1,0 +1,55 @@
+<!-- templates/words/word_list.html -->
+{% extends "words/base.html" %}
+{% block content %}
+<h1>단어 리스트</h1>
+
+<div style="text-align: right; margin-bottom: 1em;">
+  <form method="get">
+    <input type="text" name="q" value="{{ query }}" placeholder="검색..." />
+    <button type="submit">검색</button>
+  </form>
+</div>
+
+<table>
+  <thead>
+    <tr>
+      <th>암기</th>
+      <th>영어</th>
+      <th>품사</th>
+      <th>한국어 뜻</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for w in page_obj %}
+    <tr>
+      <td>
+        {% if w.memorized is None %}?{% elif w.memorized %}○{% else %}×{% endif %}
+      </td>
+      <td><a href="{{ w.get_absolute_url }}">{{ w.english }}</a></td>
+      <td>
+        {% for pos in w.part_of_speech.all %}
+          {{ pos.label }}{% if not forloop.last %}, {% endif %}
+        {% endfor %}
+      </td>
+      <td>{{ w.korean }}</td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="4">등록된 단어가 없습니다.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<!-- 페이지네이션 -->
+<div style="text-align: center; margin-top: 1em;">
+  {% if page_obj.has_previous %}
+    <a href="?q={{ query }}&page={{ page_obj.previous_page_number }}">이전</a>
+  {% endif %}
+
+  <span>페이지 {{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>
+
+  {% if page_obj.has_next %}
+    <a href="?q={{ query }}&page={{ page_obj.next_page_number }}">다음</a>
+  {% endif %}
+</div>
+
+{% endblock %}

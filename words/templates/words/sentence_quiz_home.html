@@ -1,0 +1,34 @@
+{% extends "words/base.html" %}
+{% block content %}
+<h1>문장 퀴즈</h1>
+<div style="display: flex; justify-content: space-between; margin-bottom: 1em;">
+  <a href="{% url 'words:sentence_quiz_add' %}" class="button" style="font-size: 0.8em; padding: 0.3em 0.6em;">
+    퀴즈 입력하기
+  </a>
+  <a href="{% url 'words:sentence_quiz_play' %}" class="button" style="font-size: 0.8em; padding: 0.3em 0.6em;">
+    퀴즈 풀기
+  </a>
+</div>
+
+<table>
+  <thead>
+    <tr><th>정답여부</th><th>문제</th><th>수정</th></tr>
+  </thead>
+  <tbody>
+    {% for q in quizzes %}
+    <tr>
+      <td>
+        {% if q.solved is None %}아직 풀지 않음
+        {% elif q.solved %}O
+        {% else %}X
+        {% endif %}
+      </td>
+      <td>{{ q.pre_text }} ____ {{ q.post_text }}</td>
+      <td><a href="{% url 'words:sentence_quiz_edit' q.pk %}">수정</a></td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="3">등록된 퀴즈가 없습니다.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

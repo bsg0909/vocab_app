@@ -1,0 +1,11 @@
+{% extends "words/base.html" %}
+{% block content %}
+<h2>결과</h2>
+{% if is_correct %}
+  <p>정답입니다! 퀴즈가 ‘맞음’으로 기록되었습니다.</p>
+{% else %}
+  <p>아쉽네요. 퀴즈가 ‘틀림’으로 기록되었습니다.</p>
+  <p><strong>정답:</strong> {{ correct_answer }}</p>
+{% endif %}
+<p><a href="{% url 'words:sentence_quiz_play' %}">다음 문제</a> | <a href="{% url 'words:sentence_quiz_home' %}">퀴즈 목록</a></p>
+{% endblock %}

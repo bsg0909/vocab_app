@@ -1,0 +1,7 @@
+<!-- templates/words/quiz_error.html -->
+{% extends "words/base.html" %}
+{% block content %}
+<h2>퀴즈 오류</h2>
+<p>{{ msg }}</p>
+<a href="{% url 'words:home' %}">홈으로</a>
+{% endblock %}
